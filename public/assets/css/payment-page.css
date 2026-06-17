@@ -1,0 +1,580 @@
+/* ================================================================
+   payment-page.css — Enterprise Payment Page
+   Zeta Consultation Platform
+   ================================================================ */
+
+.dashboard-content > * + * { margin-top: 1.25rem; }
+
+/* ── Flash ── */
+.pay-flash {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 12px;
+  font-size: 0.845rem;
+  font-weight: 500;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid;
+}
+
+.pay-flash-success {
+  background: rgba(16,185,129,0.1);
+  border-color: rgba(16,185,129,0.3);
+  color: #34d399;
+}
+
+.pay-flash-error {
+  background: rgba(239,68,68,0.1);
+  border-color: rgba(239,68,68,0.3);
+  color: #f87171;
+}
+
+/* ================================================================
+   TWO-COLUMN LAYOUT
+   ================================================================ */
+.pay-page {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+/* ================================================================
+   LEFT PANEL
+   ================================================================ */
+.pay-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Breadcrumb */
+.pay-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: #475569;
+}
+
+.pay-breadcrumb a {
+  color: #6366f1;
+  text-decoration: none;
+  transition: color .15s;
+}
+
+.pay-breadcrumb a:hover { color: #818cf8; }
+
+/* ── Order Summary Card ── */
+.pay-summary-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.pay-summary-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.pay-summary-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: rgba(99,102,241,0.12);
+  color: #818cf8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pay-summary-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  margin-bottom: 2px;
+}
+
+.pay-summary-id {
+  font-size: 0.72rem;
+  color: #475569;
+  font-family: 'Courier New', monospace;
+}
+
+.pay-summary-body { padding: 1.25rem 1.5rem; }
+
+.pay-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0;
+}
+
+.pay-summary-lbl {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.pay-summary-val {
+  font-size: 0.845rem;
+  font-weight: 500;
+  color: #cbd5e1;
+  text-align: right;
+}
+
+.pay-summary-divider {
+  height: 1px;
+  background: rgba(255,255,255,0.07);
+  margin: 0.75rem 0;
+}
+
+.pay-summary-total {
+  padding: 0.75rem 0 0;
+}
+
+.pay-summary-total span:first-child {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.pay-summary-total span:last-child {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #f8fafc;
+  letter-spacing: -0.025em;
+}
+
+/* Status tag */
+.pay-status-tag {
+  border-radius: 100px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.2rem 0.65rem;
+}
+
+.pay-tag-pending {
+  background: rgba(245,158,11,0.12);
+  border: 1px solid rgba(245,158,11,0.3);
+  color: #fbbf24;
+}
+
+.pay-tag-waiting {
+  background: rgba(99,102,241,0.12);
+  border: 1px solid rgba(99,102,241,0.3);
+  color: #818cf8;
+}
+
+/* ── Steps ── */
+.pay-steps {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 14px;
+  padding: 1.25rem 1.5rem;
+}
+
+.pay-steps-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #475569;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.pay-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+}
+
+.pay-step-line {
+  width: 1px;
+  height: 18px;
+  background: rgba(255,255,255,0.08);
+  margin: 4px 0 4px 14px;
+}
+
+.pay-step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: #475569;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pay-step-done .pay-step-num {
+  background: rgba(16,185,129,0.15);
+  border-color: rgba(16,185,129,0.4);
+  color: #34d399;
+}
+
+.pay-step-active .pay-step-num {
+  background: rgba(99,102,241,0.2);
+  border-color: rgba(99,102,241,0.5);
+  color: #818cf8;
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.1);
+}
+
+.pay-step-label {
+  font-size: 0.845rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  margin-bottom: 2px;
+}
+
+.pay-step-desc {
+  font-size: 0.72rem;
+  color: #475569;
+}
+
+/* ── Security ── */
+.pay-security {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(16,185,129,0.06);
+  border: 1px solid rgba(16,185,129,0.15);
+  border-radius: 10px;
+  color: #64748b;
+  font-size: 0.75rem;
+  padding: 0.7rem 1rem;
+}
+
+.pay-security strong { color: #34d399; }
+
+/* ================================================================
+   RIGHT PANEL: ACTION CARD
+   ================================================================ */
+.pay-right { position: sticky; top: 1.5rem; }
+
+.pay-action-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 18px;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.pay-action-error {
+  border-color: rgba(239,68,68,0.25);
+  background: rgba(239,68,68,0.04);
+}
+
+.pay-action-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.pay-action-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pay-icon-blue  { background: rgba(99,102,241,0.15); color: #818cf8; }
+.pay-icon-amber { background: rgba(245,158,11,0.15); color: #fbbf24; }
+.pay-icon-red   { background: rgba(239,68,68,0.15);  color: #f87171; }
+.pay-icon-gray  { background: rgba(255,255,255,0.06); color: #475569; }
+
+.pay-action-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #f8fafc;
+  margin: 0 0 4px;
+  letter-spacing: -0.02em;
+}
+
+.pay-action-sub {
+  font-size: 0.78rem;
+  color: #475569;
+  margin: 0;
+}
+
+/* Amount display */
+.pay-amount-display {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 1.1rem 1.25rem;
+  text-align: center;
+}
+
+.pay-amount-label {
+  font-size: 0.72rem;
+  color: #475569;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}
+
+.pay-amount-num {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #f8fafc;
+  letter-spacing: -0.04em;
+}
+
+.pay-order-id {
+  font-size: 0.68rem;
+  color: #334155;
+  margin-top: 4px;
+  font-family: 'Courier New', monospace;
+}
+
+/* Buttons */
+.pay-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 12px;
+  font-size: 0.845rem;
+  font-weight: 600;
+  padding: 0.7rem 1.5rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all .2s ease;
+  border: 1px solid transparent;
+}
+
+.pay-btn-primary {
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(99,102,241,0.4);
+}
+
+.pay-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px rgba(99,102,241,0.55);
+}
+
+.pay-btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.pay-btn-ghost {
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(255,255,255,0.12);
+  color: #94a3b8;
+}
+
+.pay-btn-ghost:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.2);
+  color: #e2e8f0;
+}
+
+.pay-btn-lg {
+  width: 100%;
+  font-size: 0.95rem;
+  padding: 0.95rem 1.5rem;
+  border-radius: 13px;
+  font-weight: 700;
+}
+
+.pay-btn-full { width: 100%; }
+
+/* Divider */
+.pay-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #334155;
+  font-size: 0.72rem;
+}
+
+.pay-divider::before,
+.pay-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255,255,255,0.07);
+}
+
+/* Pending note */
+.pay-pending-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  background: rgba(245,158,11,0.07);
+  border: 1px solid rgba(245,158,11,0.2);
+  border-radius: 10px;
+  color: #92400e;
+  color: #d97706;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  padding: 0.75rem 0.875rem;
+}
+
+.pay-pending-note em { font-style: normal; color: #fbbf24; font-weight: 600; }
+
+/* Payment methods */
+.pay-methods { }
+
+.pay-methods-label {
+  font-size: 0.7rem;
+  color: #475569;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.6rem;
+}
+
+.pay-methods-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.pay-method-chip {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 100px;
+  color: #64748b;
+  font-size: 0.68rem;
+  font-weight: 500;
+  padding: 0.25rem 0.65rem;
+}
+
+/* Error detail */
+.pay-error-detail {
+  background: rgba(239,68,68,0.08);
+  border: 1px solid rgba(239,68,68,0.2);
+  border-radius: 10px;
+  color: #fca5a5;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  padding: 0.875rem 1rem;
+  margin: 0;
+}
+
+.pay-error-detail code {
+  background: rgba(239,68,68,0.15);
+  border-radius: 4px;
+  color: #f87171;
+  font-size: 0.75rem;
+  padding: 1px 5px;
+}
+
+/* ================================================================
+   SUCCESS / PAID STATE
+   ================================================================ */
+.pay-success-wrap {
+  max-width: 520px;
+  margin: 2rem auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.pay-success-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(16,185,129,0.12);
+  border: 2px solid rgba(16,185,129,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: paySuccessPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes paySuccessPop {
+  from { transform: scale(0.5); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+.pay-success-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #f8fafc;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+
+.pay-success-sub {
+  font-size: 0.9rem;
+  color: #475569;
+  margin: 0;
+}
+
+.pay-receipt {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  overflow: hidden;
+  text-align: left;
+}
+
+.pay-receipt-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.875rem 1.25rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  font-size: 0.845rem;
+}
+
+.pay-receipt-row:last-child { border-bottom: none; }
+
+.pay-receipt-row span:first-child { color: #64748b; }
+.pay-receipt-row strong          { color: #e2e8f0; font-weight: 600; }
+.pay-receipt-row code            { color: #6366f1; font-size: 0.75rem; }
+
+.pay-receipt-total {
+  background: rgba(16,185,129,0.06);
+  border-top: 1px solid rgba(16,185,129,0.15) !important;
+}
+
+.pay-receipt-total span { font-weight: 600; color: #e2e8f0; }
+.pay-receipt-total strong {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #34d399;
+}
+
+/* ================================================================
+   RESPONSIVE
+   ================================================================ */
+@media (max-width: 900px) {
+  .pay-page { grid-template-columns: 1fr; }
+  .pay-right { position: static; }
+}
+
+/* ================================================================
+   MIDTRANS OVERLAY FIX
+   Make the snap overlay blend with our dark theme instead of
+   covering everything in solid gray.
+   ================================================================ */
+body #snap-midtrans {
+  background: rgba(15, 23, 42, 0.75) !important;
+  backdrop-filter: blur(8px) !important;
+}

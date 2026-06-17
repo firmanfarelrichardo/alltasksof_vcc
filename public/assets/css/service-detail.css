@@ -1,0 +1,644 @@
+/* ================================================================
+   service-detail.css  —  Enterprise Sub-Service Catalog
+   Zeta Consultation Platform
+   ================================================================ */
+
+.sdt-page {
+  padding-bottom: 5rem;
+  padding-top: 4.5rem;        /* clears sticky nav */
+}
+
+/* ================================================================
+   BREADCRUMB
+   ================================================================ */
+.sdt-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2.5rem;
+  font-size: 0.78rem;
+  color: #475569;
+}
+
+.sdt-breadcrumb a {
+  color: #64748b;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.sdt-breadcrumb a:hover { color: #94a3b8; }
+
+.sdt-breadcrumb svg { color: #334155; flex-shrink: 0; }
+
+.sdt-breadcrumb span { color: #94a3b8; }
+
+/* ================================================================
+   CATEGORY HEADER
+   ================================================================ */
+.sdt-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.sdt-category-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: color-mix(in srgb, var(--cat-color, #2563eb) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cat-color, #2563eb) 35%, transparent);
+  border-radius: 100px;
+  color: color-mix(in srgb, var(--cat-color, #2563eb) 80%, #fff);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.3rem 0.9rem;
+  margin-bottom: 1.25rem;
+  text-transform: uppercase;
+}
+
+.sdt-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cat-color, #2563eb);
+  animation: svcPulse 2s ease-in-out infinite;
+}
+
+@keyframes svcPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.7); }
+}
+
+.sdt-title {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 700;
+  color: #f8fafc;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin: 0 0 0.875rem;
+}
+
+.sdt-description {
+  font-size: 0.93rem;
+  color: #64748b;
+  line-height: 1.65;
+  max-width: 540px;
+  margin: 0;
+}
+
+.sdt-header-meta {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 16px;
+  padding: 1.25rem 2rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.sdt-meta-item {
+  text-align: center;
+}
+
+.sdt-meta-item strong {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #f8fafc;
+  letter-spacing: -0.02em;
+}
+
+.sdt-meta-item span {
+  font-size: 0.7rem;
+  color: #475569;
+  margin-top: 2px;
+  display: block;
+}
+
+.sdt-meta-divider {
+  width: 1px;
+  height: 36px;
+  background: rgba(255,255,255,0.09);
+}
+
+/* ================================================================
+   TOOLBAR
+   ================================================================ */
+.sdt-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.sdt-search-wrap {
+  flex: 1;
+  min-width: 200px;
+  position: relative;
+}
+
+.sdt-search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #475569;
+  pointer-events: none;
+}
+
+.sdt-search {
+  width: 100%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  color: #f1f5f9;
+  font-size: 0.875rem;
+  height: 44px;
+  padding: 0 2.5rem 0 2.75rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.sdt-search::placeholder { color: #475569; }
+
+.sdt-search:focus {
+  border-color: rgba(59,130,246,0.5);
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+}
+
+.sdt-search-clear {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #475569;
+  cursor: pointer;
+  font-size: 0.75rem;
+  line-height: 1;
+  padding: 4px;
+  transition: color 0.2s;
+}
+
+.sdt-search-clear:hover { color: #94a3b8; }
+
+.sdt-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.sdt-label {
+  font-size: 0.78rem;
+  color: #475569;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.sdt-select {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  color: #cbd5e1;
+  font-size: 0.82rem;
+  height: 40px;
+  padding: 0 2rem 0 0.875rem;
+  outline: none;
+  appearance: none;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2364748b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  transition: border-color 0.2s;
+}
+
+.sdt-select:focus {
+  border-color: rgba(59,130,246,0.4);
+}
+
+.sdt-view-toggle {
+  display: flex;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.sdt-view-btn {
+  background: transparent;
+  border: none;
+  color: #475569;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  width: 40px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.sdt-view-btn.active,
+.sdt-view-btn:hover {
+  background: rgba(59,130,246,0.15);
+  color: #60a5fa;
+}
+
+/* ================================================================
+   RESULTS BAR
+   ================================================================ */
+.sdt-results-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.78rem;
+  color: #475569;
+}
+
+.sdt-active-filters {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* ================================================================
+   SUB-SERVICE GRID
+   ================================================================ */
+.sdt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 3rem;
+}
+
+/* ── List view ── */
+.sdt-grid--list {
+  grid-template-columns: 1fr;
+}
+
+.sdt-grid--list .sdt-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-rows: auto;
+  gap: 0 1.5rem;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+}
+
+.sdt-grid--list .sdt-card-top {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  margin-bottom: 0;
+}
+
+.sdt-grid--list .sdt-card-title {
+  grid-column: 2;
+  grid-row: 1;
+  margin-bottom: 0.25rem;
+  font-size: 1rem;
+}
+
+.sdt-grid--list .sdt-card-desc {
+  grid-column: 2;
+  grid-row: 2;
+  margin-bottom: 0;
+  -webkit-line-clamp: 2;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.sdt-grid--list .sdt-card-footer {
+  grid-column: 3;
+  grid-row: 1 / 3;
+  flex-direction: column;
+  align-items: flex-end;
+  border-top: none;
+  padding-top: 0;
+}
+
+/* ================================================================
+   SERVICE CARD
+   ================================================================ */
+.sdt-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 20px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  transition: transform 0.25s cubic-bezier(.22,1,.36,1),
+              border-color 0.25s ease,
+              box-shadow 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.sdt-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 0% 0%, var(--accent-bg, rgba(37,99,235,0.1)), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.sdt-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--accent, #2563eb) 40%, transparent);
+  box-shadow: 0 20px 60px color-mix(in srgb, var(--accent, #2563eb) 15%, transparent);
+}
+
+.sdt-card:hover::before {
+  opacity: 1;
+}
+
+/* ── Card top row ── */
+.sdt-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.sdt-card-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: var(--accent-bg, rgba(37,99,235,0.12));
+  border: 1px solid color-mix(in srgb, var(--accent, #2563eb) 30%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent, #2563eb);
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.sdt-card:hover .sdt-card-icon {
+  transform: scale(1.08);
+}
+
+.sdt-card-index {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.18);
+  font-family: 'Courier New', monospace;
+  letter-spacing: 0.08em;
+}
+
+/* ── Card title ── */
+.sdt-card-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  line-height: 1.3;
+  margin: 0 0 0.625rem;
+  letter-spacing: -0.015em;
+}
+
+/* ── Card desc ── */
+.sdt-card-desc {
+  font-size: 0.845rem;
+  color: #64748b;
+  line-height: 1.6;
+  flex: 1;
+  margin: 0 0 1.25rem;
+}
+
+/* ── Card footer ── */
+.sdt-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  padding-top: 1.125rem;
+  margin-top: auto;
+}
+
+.sdt-price-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.sdt-price-label {
+  font-size: 0.65rem;
+  color: #334155;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.sdt-price {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent, #2563eb);
+  letter-spacing: -0.02em;
+  display: block;
+  margin-top: 1px;
+}
+
+.sdt-card-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 9px;
+  color: #cbd5e1;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.5rem 0.9rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.sdt-card-btn:hover {
+  background: var(--accent, #2563eb);
+  border-color: var(--accent, #2563eb);
+  color: #fff;
+}
+
+/* ================================================================
+   EMPTY / NO RESULTS
+   ================================================================ */
+.sdt-empty {
+  text-align: center;
+  padding: 5rem 2rem;
+}
+
+.sdt-empty-icon {
+  font-size: 3rem;
+  margin-bottom: 1.25rem;
+}
+
+.sdt-empty h3 {
+  color: #e2e8f0;
+  font-size: 1.15rem;
+  margin: 0 0 0.6rem;
+}
+
+.sdt-empty p {
+  color: #475569;
+  font-size: 0.875rem;
+  margin: 0 0 1.5rem;
+}
+
+/* ================================================================
+   CTA STRIP
+   ================================================================ */
+.sdt-cta-strip {
+  margin-top: 1rem;
+}
+
+.sdt-cta-strip-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  background: linear-gradient(135deg,
+    rgba(37,99,235,0.1) 0%,
+    rgba(124,58,237,0.06) 100%);
+  border: 1px solid rgba(37,99,235,0.2);
+  border-radius: 20px;
+  padding: 2rem 2.5rem;
+}
+
+.sdt-cta-label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #f1f5f9;
+  margin: 0 0 0.3rem;
+}
+
+.sdt-cta-sub {
+  font-size: 0.82rem;
+  color: #64748b;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.sdt-cta-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+/* ── Shared Buttons ── */
+.sdt-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  border-radius: 11px;
+  color: #fff;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 0.7rem 1.4rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  box-shadow: 0 6px 24px rgba(37,99,235,0.35);
+  white-space: nowrap;
+}
+
+.sdt-btn-primary:hover {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af);
+  box-shadow: 0 10px 32px rgba(37,99,235,0.5);
+  transform: translateY(-1px);
+}
+
+.sdt-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 11px;
+  color: #94a3b8;
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 0.7rem 1.2rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.sdt-btn-ghost:hover {
+  border-color: rgba(255,255,255,0.3);
+  color: #e2e8f0;
+}
+
+/* ================================================================
+   RESPONSIVE
+   ================================================================ */
+@media (max-width: 900px) {
+  .sdt-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .sdt-header-meta {
+    align-self: stretch;
+    justify-content: center;
+  }
+
+  .sdt-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sdt-controls {
+    flex-wrap: wrap;
+  }
+
+  .sdt-cta-strip-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .sdt-cta-actions {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .sdt-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sdt-grid--list .sdt-card {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto;
+  }
+
+  .sdt-grid--list .sdt-card-top,
+  .sdt-grid--list .sdt-card-title,
+  .sdt-grid--list .sdt-card-desc,
+  .sdt-grid--list .sdt-card-footer {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .sdt-grid--list .sdt-card-footer {
+    flex-direction: row;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding-top: 1rem;
+    align-items: center;
+  }
+}
