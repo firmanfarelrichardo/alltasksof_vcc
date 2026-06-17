@@ -130,3 +130,11 @@ $router->patch('/admin/sub-services/{id}', function (string $id): void {
 
     (new AdminSubServiceController())->update($id);
 });
+
+$router->get('/api/admin/chat/active-consultations', function (): void {
+    if (!AuthMiddleware::handle() || !AdminMiddleware::handle()) {
+        return;
+    }
+
+    (new ChatController())->activeConsultationsForAdmin();
+});

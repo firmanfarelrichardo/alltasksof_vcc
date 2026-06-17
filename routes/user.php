@@ -64,3 +64,11 @@ $router->post('/api/user/consultations/{id}/messages', function (string $id): vo
 
     (new ChatController())->sendByUserApi($id);
 });
+
+$router->get('/api/user/chat/active-consultations', function (): void {
+    if (!AuthMiddleware::handle() || !ApprovedUserMiddleware::handle()) {
+        return;
+    }
+
+    (new ChatController())->activeConsultationsForUser();
+});

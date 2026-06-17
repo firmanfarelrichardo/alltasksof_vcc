@@ -76,6 +76,18 @@ final class ChatController extends Controller
         $this->sendResponse($consultation);
     }
 
+    public function activeConsultationsForUser(): void
+    {
+        $items = $this->consultations->activePaidForUser((int) Session::get('user_id'));
+        Response::json(['success' => true, 'data' => $items]);
+    }
+
+    public function activeConsultationsForAdmin(): void
+    {
+        $items = $this->consultations->activePaidForAdmin((int) Session::get('user_id'));
+        Response::json(['success' => true, 'data' => $items]);
+    }
+
     private function messagesResponse(?array $consultation): void
     {
         if ($consultation === null) {

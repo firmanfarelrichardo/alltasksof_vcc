@@ -27,6 +27,14 @@ $router->get('/pricing', function (): void {
     (new ServiceController())->pricing();
 });
 
+$router->get('/faq', function (): void {
+    require BASE_PATH . '/app/Views/public/faq.php';
+});
+
+$router->get('/contact', function (): void {
+    require BASE_PATH . '/app/Views/public/contact.php';
+});
+
 $router->get('/_dev/db-check', function (): void {
     if (Env::get('APP_ENV', 'development') !== 'development') {
         Response::notFound();

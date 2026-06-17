@@ -325,4 +325,55 @@ final class Consultation
             'waiting' => (int) ($row['waiting_payment'] ?? 0),
         ];
     }
+
+    /**
+     * Active & paid consultations for the floating chat widget (user scope).
+     */
+    public function activePaidForUser(int $userId): array
+    {
+        $stmt = Database::connection()->prepare(
+            'SELECT c.id, c.status, c.created_at,
+                    ss.name AS sub_service_name, sc.name AS category_name,
+                    p.internal_status
+             FROM consultations c
+             JOIN sub_services ss ON ss.id = c.sub_service_id
+             JOIN service_categories sc ON sc.id = ss.service_category_id
+             LEFT JOIN payments p ON p.consultation_id = c.id
+             WHERE c.user_id = :user_id
+               AND c.status = "active"
+               AND p.internal_status = "paid"
+             ORDER BY c.created_at DESC
+             LIMIT 20'
+        );
+        $stmt->execute(['user_id' => $userId]);
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    /**
+     * Active & paid consultations for the floating chat widget (admin scope).
+     */
+    public function activePaidForAdmin(int $adminId): array
+    {
+        $stmt = Database::connection()->prepare(
+            'SELECT c.id, c.status, c.created_at,
+                    u.name AS user_name,
+                    ss.name AS sub_service_name, sc.name AS category_name,
+                    p.internal_status
+             FROM consultations c
+             JOIN users u ON u.id = c.user_id
+             JOIN sub_services ss ON ss.id = c.sub_service_id
+             JOIN service_categories sc ON sc.id = ss.service_category_id
+             JOIN admin_service_assignments asa ON asa.service_category_id = sc.id
+             LEFT JOIN payments p ON p.consultation_id = c.id
+             WHERE asa.admin_id = :admin_id
+               AND c.status = "active"
+               AND p.internal_status = "paid"
+             ORDER BY c.created_at DESC
+             LIMIT 20'
+        );
+        $stmt->execute(['admin_id' => $adminId]);
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
 }
