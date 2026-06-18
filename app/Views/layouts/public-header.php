@@ -32,10 +32,13 @@
             <div class="public-actions">
                 <?php if (isset($_SESSION['user_id'])): ?>
                     <?php
-                        $role = $_SESSION['role'] ?? 'user';
-                        $dashboardUrl = ($role === 'admin' || $role === 'superadmin')
-                            ? '/admin/dashboard'
-                            : '/user/dashboard';
+                    $role = $_SESSION['role'] ?? 'user';
+
+                    $dashboardUrl = match ($role) {
+                        'superadmin' => '/superadmin/dashboard',
+                        'admin' => '/admin/dashboard',
+                        default => '/user/dashboard',
+                    };
                     ?>
                     <a class="btn btn-primary public-start" href="<?= e(url($dashboardUrl)) ?>">Dashboard</a>
                 <?php else: ?>
